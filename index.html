@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Marketing Agency</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            padding: 25px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            display: inline-block;
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffcc00;
+            transform: scale(1.1);
+        }
+
+        #home {
+            background: linear-gradient(rgba(15, 32, 39, 0.6), rgba(44, 83, 100, 0.7)),
+                url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0;
+            animation: backgroundColorChange 10s infinite alternate;
+        }
+
+        @keyframes backgroundColorChange {
+            0% {
+                background: linear-gradient(rgba(15, 32, 39, 0.6), rgba(44, 83, 100, 0.7)),
+                    url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            }
+
+            50% {
+                background: linear-gradient(rgba(255, 99, 71, 0.6), rgba(255, 69, 0, 0.7)),
+                    url('https://images.unsplash.com/photo-1600585154312-55755e46f30e?crop=entropy&cs=tinysrgb&fit=max&ixid=MnwzNjUyOXwwfDF8c2VhY2h8Mnx8YmFja2dyb3VuZCUyMGltYWdlfGVufDB8fHx8fDE2ODI0ODI2NTk&ixlib=rb-1.2.1&q=80') center/cover no-repeat;
+            }
+
+            100% {
+                background: linear-gradient(rgba(70, 130, 180, 0.6), rgba(100, 149, 237, 0.7)),
+                    url('https://images.unsplash.com/photo-1479193640462-8762b160beab?crop=entropy&cs=tinysrgb&fit=max&ixid=MnwzNjUyOXwwfDF8c2VhY2h8Nnx8bGlnaHRuaW5nfGVufDB8fHx8fDE2ODI0ODI3MzY&ixlib=rb-1.2.1&q=80') center/cover no-repeat;
+            }
+        }
+
+        #home h2 {
+            font-size: 55px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        #home p {
+            font-size: 22px;
+            max-width: 700px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            background-color: lightblue;
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 42px;
+            color: #0f2027;
+            margin-bottom: 40px;
+        }
+
+        #about p,
+        #contact p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 18px;
+        }
+
+        #services {
+            background: lightblue;
+        }
+
+        .services-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 22%;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            border-radius: 10px;
+            backface-visibility: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .flip-card-front {
+            background-color: #fff;
+            color: black;
+        }
+
+        .flip-card-back {
+            background-color: #203a43;
+            color: white;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+
+        #portfolio {
+            background-color: lightblue;
+        }
+
+        .portfolio-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-info {
+            position: absolute;
+            bottom: 0;
+            background: rgba(15, 32, 39, 0.8);
+            color: #fff;
+            width: 100%;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: 0.3s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-item:hover .portfolio-info {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 5px;
+            font-size: 20px;
+        }
+
+        .portfolio-info p {
+            font-size: 14px;
+        }
+
+        #contact {
+            background-color: lightblue;
+        }
+
+        #contact form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #contact input,
+        #contact textarea {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        #contact input[type="submit"] {
+            background-color: #0f2027;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        #contact input[type="submit"]:hover {
+            background-color: #203a43;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #0f2027;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .flip-card {
+                width: 90%;
+            }
+
+            .portfolio-container {
+                grid-template-columns: 1fr;
+            }
+
+            #home h2 {
+                font-size: 38px;
+            }
+
+            #home p {
+                font-size: 18px;
+            }
+        }
+
+        #hero {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 90vh;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.cta-btn {
+    background-color: #ff7e5f;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+    background-color: #feb47b;
+}
+@media (max-width: 768px) {
+  .testimonial-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+footer {
+  background: #0f2027;
+  color: #fff;
+  padding: 40px 20px 20px;
+  font-size: 0.95rem;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+  padding-bottom: 20px;
+}
+
+.footer-content h3,
+.footer-content h4 {
+  margin-bottom: 10px;
+  color: #ffcc00;
+}
+
+.footer-left,
+.footer-center,
+.footer-right {
+  flex: 1 1 300px;
+}
+
+.footer-left p,
+.footer-center p {
+  margin-bottom: 8px;
+}
+
+.social-icons a img {
+  width: 30px;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons a:hover img {
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+#newsletter {
+  background: linear-gradient(to right, #203a43, #2c5364);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+#newsletter h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+#newsletter p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+#newsletter form {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+#newsletter input[type="email"] {
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  width: 300px;
+  max-width: 100%;
+  font-size: 1rem;
+}
+
+#newsletter button {
+  background-color: #ff7e5f;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#newsletter button:hover {
+  background-color: #feb47b;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Digital Marketing Agency</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h2>Grow Your Business Online</h2>
+        <p>We empower brands with SEO strategies, social media, and tailored advertising campaigns for success.</p>
+    </section>
+
+    <section id="about">
+    <h2>About Us</h2>
+    <p>Since 2015, we’ve been on a mission to transform how businesses connect with their audiences online. As a full-service digital marketing agency, we specialize in turning ideas into results-driven campaigns using a mix of creativity, technology, and data analytics. Our team is a passionate blend of SEO experts, social media strategists, designers, content creators, and developers — all dedicated to helping brands thrive in the digital space. Whether you're a startup looking to establish your presence or an established enterprise aiming to scale, we create tailored strategies that align with your goals. We stay ahead of digital trends, continuously testing and refining our techniques to deliver innovative solutions and measurable growth. From content creation and advertising to analytics and optimization, we handle every aspect of your digital journey. We've successfully collaborated with businesses across industries like e-commerce, healthcare, education, and hospitality, building long-term partnerships rooted in trust and results. At our core, we believe in transparency, accountability, and performance. Every campaign we launch is backed by data and driven by ROI. We’re more than just a marketing agency — we’re your strategic partner committed to driving impact, building brand authority, and shaping a stronger digital future for your business.</p>
+</section>
+
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>SEO Optimization</h3>
+                        <p>Boost search rankings and attract organic traffic.</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>SEO Optimization</h3>
+                        <p>We conduct keyword research, on-page optimization, backlink building, and technical SEO audits to ensure your website climbs the search engine ranks and maintains top positions for high-value queries.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>Social Media</h3>
+                        <p>Engage followers and expand your brand presence.</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Social Media</h3>
+                        <p>We create platform-specific content, manage communities, and run ad campaigns to grow your social presence.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>Paid Ads</h3>
+                        <p>Maximize ROI with Google and social campaigns.</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Paid Ads</h3>
+                        <p>From PPC search ads to social media promotions, we conduct A/B testing and optimize ad spend for conversions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>Content Marketing</h3>
+                        <p>Create high-value content to drive engagement.</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Content Marketing</h3>
+                        <p>We design blogs, infographics, videos, and lead magnets that educate and convert audiences across channels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="hero">
+    <div class="hero-content">
+        <h1>Grow Your Business with Expert Digital Marketing</h1>
+        <p>We create powerful strategies that boost visibility, drive traffic, and convert leads into customers.</p>
+        <a href="#contact" class="cta-btn">Get a Free Consultation</a>
+    </div>
+</section>
+
+<section id="testimonials">
+  <h2>What Our Clients Say</h2>
+  <div class="testimonial-container">
+    <div class="testimonial">
+      <p>"This agency helped our brand explode online. We've seen a 3x increase in traffic!"</p>
+      <h4>– Priya Shah, Founder of EcoBliss</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Excellent SEO strategy and marketing insight. Our Google rankings shot up!"</p>
+      <h4>– Rakesh Mehta, Marketing Head at QuickMart</h4>
+    </div>
+    <div class="testimonial">
+      <p>"They truly understood our vision and delivered beyond expectations."</p>
+      <h4>– Sarah Thomas, Director of Glimmer Studio</h4>
+    </div>
+  </div>
+  <section id="newsletter">
+  <h2>Stay Updated</h2>
+  <p>Subscribe to our newsletter and never miss marketing insights, updates, and exclusive offers.</p>
+<form action="/subscribe" method="post">
+  <button type="submit">Subscribe via WhatsApp</button>
+</form>
+
+
+
+
+</form>
+
+</form>
+
+</form>
+
+</section>
+
+</section>
+
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form action="/submit" method="post">
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email" required />
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <input type="submit" value="Send Message" />
+        </form>
+    </section>
+
+    <footer>
+  <div class="footer-content">
+    <div class="footer-left">
+      <h3>Digital Marketing Agency</h3>
+      <p>Helping you grow smarter, faster, and stronger in the digital world.</p>
+    </div>
+    <div class="footer-center">
+      <h4>Contact</h4>
+      <p>Email: ayan.memon7456@gmail.com</p>
+      <p>Phone: +91 9978910787</p>
+    </div>
+    <div class="footer-right">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" /></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Instagram" /></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733635.png" alt="LinkedIn" /></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Digital Marketing Agency. All rights reserved.</p>
+  </div>
+</footer>
+
+
+
+</body>
+
+</html>
